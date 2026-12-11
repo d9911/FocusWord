@@ -13,6 +13,8 @@
 
 Un lector sencillo que muestra una palabra a la vez. Pega un texto, elige tu ritmo y mantén la letra resaltada en foco.
 
+**En línea:** [d9911.github.io/FocusWord](https://d9911.github.io/FocusWord/)
+
 ![FocusWord — application preview](docs/images/app.png)
 
 El tamaño de letra también se ajusta con un control deslizante o arrastrando verticalmente el botón ↕. El lector muestra el tiempo total aproximado con las pausas activadas.

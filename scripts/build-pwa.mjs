@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const directory = process.argv[2] ? pathToFileURL(resolve(process.argv[2]) + '/') : new URL('../dist/', import.meta.url);
 async function list(path, prefix = '') {
@@ -14,7 +14,7 @@ async function list(path, prefix = '') {
     .filter((file) => file !== 'sw.js')
     .sort();
 }
-const files = await list(directory.pathname);
+const files = await list(fileURLToPath(directory));
 const hash = createHash('sha256');
 for (const file of files) hash.update(file).update(await readFile(new URL(file, directory)));
 const version = hash.digest('hex').slice(0, 16);

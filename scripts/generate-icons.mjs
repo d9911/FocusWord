@@ -1,7 +1,7 @@
 // Optional artwork tool; Sharp is used only to rasterize our SVG, not by the app.
 // Usage: node scripts/generate-icons.mjs /absolute/path/to/sharp/entry.js
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const modulePath = process.argv[2];
 const { default: sharp } = await import(modulePath ? pathToFileURL(modulePath).href : 'sharp');
@@ -21,7 +21,10 @@ const paths = svg
   .replace('</svg>', '');
 const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#191c22"/><g transform="translate(8.96 8.96) scale(.72)">${paths}</g></svg>`;
 await writeFile(new URL('icons/maskable.svg', root), maskable);
-await sharp(Buffer.from(maskable)).resize(512, 512).png().toFile(new URL('icons/maskable-512x512.png', root).pathname);
+await sharp(Buffer.from(maskable))
+  .resize(512, 512)
+  .png()
+  .toFile(fileURLToPath(new URL('icons/maskable-512x512.png', root)));
 // ICO container with 16/32/48 PNG images.
 const icoSizes = [16, 32, 48];
 const header = Buffer.alloc(6 + icoSizes.length * 16);

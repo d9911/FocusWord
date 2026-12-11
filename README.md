@@ -13,6 +13,8 @@
 
 A simple word-by-word reader. Paste a text, choose your pace and keep the highlighted letter in focus.
 
+**Live:** [d9911.github.io/FocusWord](https://d9911.github.io/FocusWord/)
+
 ![FocusWord — application preview](docs/images/app.png)
 
 Font size can also be changed with a slider or the vertical ↕ drag handle. The reader shows an estimated total time, including enabled word pauses.
